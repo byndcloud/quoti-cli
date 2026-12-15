@@ -1,5 +1,6 @@
 const { default: axios } = require('axios')
 const FormData = require('form-data')
+const { firebase } = require('../config/firebase')
 const MAX_UPLOAD_FILE_SIZE = 10 * 1024 * 1024 // 10MB
 
 /**
@@ -38,6 +39,13 @@ async function uploadFile ({
     throw new Error('File size exceeds 10MB')
   }
 
+  // QSM-1914: a função upload-to-storage passa a exigir o token do usuário.
+  const user = firebase.auth().currentUser
+  if (!user) {
+    throw new Error('Faça login (qt login) antes de enviar a extensão')
+  }
+  const token = await user.getIdToken()
+
   try {
     const body = new FormData()
     body.append('file', buffer, {
@@ -50,6 +58,7 @@ async function uploadFile ({
       {
         headers: {
           ...body.getHeaders(),
+          Authorization: `Bearer ${token}`,
           'x-filepath': filePath
         },
         maxContentLength: Infinity,
