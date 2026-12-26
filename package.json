@@ -1,7 +1,7 @@
 {
   "name": "quoti-cli",
   "description": "A Quoti Extensions CLI",
-  "version": "1.2.11",
+  "version": "1.4.2",
   "author": "Beyond Co @byndcloud",
   "dependencies": {
     "@oclif/command": "^1.8.36",
@@ -46,7 +46,6 @@
     "@types/express": "^4.17.11",
     "@types/md5": "^2.3.0",
     "@types/mocha": "^5.2.7",
-    "@vitejs/plugin-react": "^4.4.1",
     "chai": "^4.2.0",
     "eslint": "^8.49.0",
     "eslint-config-standard": "^16.0.3",
